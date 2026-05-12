@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Final Project Kod Strukturu İzahı</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #0f172a;
+        background: #f8fafc;
+        font-family: "Segoe UI", Arial, sans-serif;
+        line-height: 1.55;
+      }
+
+      main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 30px;
+        background: #ffffff;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.22;
+      }
+
+      h1 {
+        font-size: 34px;
+        color: #0f172a;
+      }
+
+      h2 {
+        margin-top: 34px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #dbeafe;
+        font-size: 23px;
+        color: #1d4ed8;
+      }
+
+      h3 {
+        margin-top: 18px;
+        font-size: 17px;
+        color: #334155;
+      }
+
+      p {
+        margin: 10px 0 0;
+      }
+
+      ul {
+        margin: 10px 0 0;
+        padding-left: 22px;
+      }
+
+      li {
+        margin-top: 6px;
+      }
+
+      code {
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      }
+
+      pre {
+        margin: 12px 0 0;
+        padding: 14px;
+        overflow-x: auto;
+        border-radius: 12px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-size: 11.5px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+
+      .lead {
+        margin-top: 12px;
+        max-width: 780px;
+        color: #475569;
+        font-size: 16px;
+      }
+
+      .file {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #eef2ff;
+        color: #3730a3;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .box {
+        margin-top: 14px;
+        padding: 14px 16px;
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+        background: #eff6ff;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .card {
+        padding: 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #f8fafc;
+      }
+
+      .card strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .page-break {
+        break-before: page;
+      }
+
+      .flow {
+        padding: 12px 14px;
+        border-left: 4px solid #2563eb;
+        background: #f8fafc;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Final Project Kod Strukturu İzahı</h1>
+      <p class="lead">
+        Bu sənəd müəllim layihənin kod strukturunu soruşanda cavab vermək üçün
+        hazırlanıb. Burada hər əsas faylın nə üçün olduğu, harada istifadə
+        edildiyi və əsas kodların nə etdiyi izah olunur.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <strong>Frontend</strong>
+          React, TypeScript, React Router, Ant Design və Tailwind class-ları ilə
+          qurulub.
+        </div>
+        <div class="card">
+          <strong>State Management</strong>
+          Redux Toolkit istifadə olunur: <code>cart</code> və
+          <code>products</code> state-ləri var.
+        </div>
+        <div class="card">
+          <strong>API</strong>
+          DummyJSON API ilə məhsul listi, detail, add, update və delete
+          sorğuları edilir.
+        </div>
+        <div class="card">
+          <strong>Storage</strong>
+          Səbət və məhsul dəyişiklikləri localStorage-da saxlanır.
+        </div>
+      </div>
+
+      <h2>1. Ümumi Fayl Strukturu</h2>
+      <pre><code>src/
+  main.tsx
+  App.tsx
+  index.css
+
+  components/
+    Layout.tsx
+    ProductCard.tsx
+    AppModal.tsx
+
+  pages/
+    home/Home.tsx
+    login/Login.tsx
+    Products/Products.tsx
+    ProductDetail/ProductDetail.tsx
+
+  route/
+    PrivateRoute/PrivateRoute.tsx
+    PrivateRoute/routes.tsx
+    PublicRoute/PublicRoutes.tsx
+
+  services/
+    axiosInstance.ts
+    ProductService.ts
+
+  store/
+    store.ts
+    hooks.ts
+    cartSlice.ts
+    productsSlice.ts
+
+  types/
+    product.type.ts
+    login.type.ts
+
+  utils/
+    productStorage.ts</code></pre>
+
+      <div class="box">
+        Müəllimə qısa cavab: Layihədə səhifələr <code>pages</code> içində,
+        təkrar istifadə olunan komponentlər <code>components</code> içində,
+        API kodları <code>services</code> içində, Redux kodları
+        <code>store</code> içində, localStorage helper-ləri isə
+        <code>utils</code> içində saxlanılır.
+      </div>
+
+      <h2>2. App Giriş Nöqtəsi</h2>
+      <span class="file">src/main.tsx</span>
+      <p>
+        React app burada başladılır. Redux Provider də burada qoşulur ki, bütün
+        app Redux store-a çata bilsin.
+      </p>
+
+      <pre><code>&lt;Provider store={store}&gt;
+  &lt;App /&gt;
+&lt;/Provider&gt;</code></pre>
+
+      <p>
+        <code>Provider</code> olmasa, komponentlər <code>useAppSelector</code>
+        və <code>useAppDispatch</code> ilə Redux məlumatlarını istifadə edə
+        bilməz.
+      </p>
+
+      <span class="file">src/App.tsx</span>
+      <p>
+        App faylı login olub-olmadığını yoxlayır. Token varsa private səhifələr,
+        token yoxdursa login səhifəsi göstərilir.
+      </p>
+
+      <pre><code>const isAuthenticated = Boolean(
+  localStorage.getItem("accessToken") &&
+    localStorage.getItem("refreshToken"),
+);
+
+return (
+  &lt;BrowserRouter&gt;
+    {isAuthenticated ? &lt;PrivateRoutes /&gt; : &lt;PublicRoutes /&gt;}
+  &lt;/BrowserRouter&gt;
+);</code></pre>
+
+      <h2>3. Routing Strukturu</h2>
+      <span class="file">src/route/PrivateRoute/routes.tsx</span>
+      <p>
+        Private route siyahısı burada saxlanır. Hansı path hansı səhifəni
+        göstərir, burada yazılıb.
+      </p>
+
+      <pre><code>export const privateRoutes = [
+  { key: "/", path: "/", element: &lt;Home /&gt; },
+  { key: "/products", path: "/products", element: &lt;Products /&gt; },
+  { key: "/product/:id", path: "/product/:id", element: &lt;ProductDetail /&gt; },
+];</code></pre>
+
+      <span class="file">src/route/PrivateRoute/PrivateRoute.tsx</span>
+      <p>
+        Burada bütün private səhifələr <code>Layout</code> ilə bükülür. Ona
+        görə sidebar, header və səbət iconu bütün private səhifələrdə görünür.
+      </p>
+
+      <pre><code>&lt;Route
+  key={route.path}
+  path={route.path}
+  element={&lt;Layout&gt;{route.element}&lt;/Layout&gt;}
+/&gt;</code></pre>
+
+      <span class="file">src/route/PublicRoute/PublicRoutes.tsx</span>
+      <p>
+        Public route login üçündür. Login olmayan istifadəçi ancaq login
+        səhifəsini görür.
+      </p>
+
+      <h2>4. Login Səhifəsi</h2>
+      <span class="file">src/pages/login/Login.tsx</span>
+      <p>
+        Login səhifəsində sadə email/parol yoxlaması var. Düzgün məlumat
+        yazılanda tokenlər localStorage-a yazılır.
+      </p>
+
+      <pre><code>if (userEmail !== EMAIL || userPassword !== PASSWORD) {
+  message.error("Email və ya parol yanlışdır");
+  return;
+}
+
+localStorage.setItem("accessToken", ACCESS_TOKEN);
+localStorage.setItem("refreshToken", REFRESH_TOKEN);</code></pre>
+
+      <p>
+        Bu tokenlər sonra <code>App.tsx</code> içində oxunur və istifadəçinin
+        private səhifələrə keçib-keçməyəcəyi müəyyən olunur.
+      </p>
+
+      <h2>5. Layout: Sidebar, Header və Səbət</h2>
+      <span class="file">src/components/Layout.tsx</span>
+      <p>
+        Layout bütün private səhifələrin əsas çərçivəsidir. İçində sidebar,
+        header, page content və səbət drawer-i var.
+      </p>
+
+      <h3>Sidebar və səhifə seçimi</h3>
+      <pre><code>const selectedKey = location.pathname.startsWith("/product")
+  ? "products"
+  : "home";</code></pre>
+
+      <p>
+        Bu kod hazırda hansı menyu aktivdir onu tapır. Əgər path
+        <code>/product</code> ilə başlayırsa məhsullar menyusu aktiv olur.
+      </p>
+
+      <h3>Səbət məlumatı Redux-dan oxunur</h3>
+      <pre><code>const cartItems = useAppSelector((state) =&gt; state.cart.items);
+
+const cartCount = cartItems.reduce((sum, item) =&gt; sum + item.quantity, 0);
+const cartTotal = cartItems.reduce(
+  (sum, item) =&gt; sum + item.price * item.quantity,
+  0,
+);</code></pre>
+
+      <p>
+        <code>cartItems</code> səbətdəki məhsullardır. <code>cartCount</code>
+        məhsul sayını, <code>cartTotal</code> isə ümumi qiyməti hesablayır.
+      </p>
+
+      <h3>Səbət iconu</h3>
+      <pre><code>&lt;div className="fixed bottom-6 right-6 z-[1400]"&gt;
+  &lt;Badge count={cartCount} size="small"&gt;
+    &lt;Button
+      icon={&lt;ShoppingCartOutlined /&gt;}
+      onClick={() =&gt; setIsCartOpen(true)}
+    /&gt;
+  &lt;/Badge&gt;
+&lt;/div&gt;</code></pre>
+
+      <p>
+        Icon sağ aşağı küncdə fixed dayanır. Klik olanda
+        <code>isCartOpen</code> true olur və səbət drawer açılır.
+      </p>
+
+      <h3>Səbət drawer</h3>
+      <pre><code>&lt;Drawer
+  placement="right"
+  open={isCartOpen}
+  onClose={() =&gt; setIsCartOpen(false)}
+  size={isMobile ? "100%" : 640}
+&gt;</code></pre>
+
+      <p>
+        Drawer sağdan açılır. Desktop-da 640px, mobile-da tam ekran olur.
+      </p>
+
+      <h3>Səbət action-ları</h3>
+      <pre><code>dispatch(removeFromCart(item.id))
+dispatch(decreaseCartItem(item.id))
+dispatch(incrementCartItem(item.id))
+dispatch(clearCart())</code></pre>
+
+      <p>
+        Bu action-lar <code>cartSlice.ts</code> içindəki reducer-ləri işə salır.
+      </p>
+
+      <h2 class="page-break">6. Redux Store</h2>
+      <span class="file">src/store/store.ts</span>
+      <p>
+        Redux store layihənin mərkəzi state yeridir. Burada <code>cart</code>
+        və <code>products</code> reducer-ləri qoşulub.
+      </p>
+
+      <pre><code>export const store = configureStore({
+  reducer: {
+    cart: cartReducer,
+    products: productsReducer,
+  },
+});</code></pre>
+
+      <p>
+        State ümumi formada belədir:
+      </p>
+
+      <pre><code>state = {
+  cart: {
+    items: []
+  },
+  products: {
+    items: [],
+    loading: false,
+    error: ""
+  }
+}</code></pre>
+
+      <span class="file">src/store/hooks.ts</span>
+      <p>
+        Bu faylda TypeScript üçün typed Redux hook-lar yaradılıb.
+      </p>
+
+      <pre><code>export const useAppDispatch = () =&gt; useDispatch&lt;AppDispatch&gt;();
+export const useAppSelector: TypedUseSelectorHook&lt;RootState&gt; = useSelector;</code></pre>
+
+      <p>
+        Komponentlərdə adi <code>useDispatch</code> əvəzinə
+        <code>useAppDispatch</code>, adi <code>useSelector</code> əvəzinə
+        <code>useAppSelector</code> istifadə olunur.
+      </p>
+
+      <h2>7. Cart Slice</h2>
+      <span class="file">src/store/cartSlice.ts</span>
+      <p>
+        Səbətin bütün Redux məntiqi buradadır: əlavə et, say artır, say azalt,
+        sil və təmizlə.
+      </p>
+
+      <pre><code>export type CartItem = {
+  id: number;
+  title: string;
+  price: number;
+  thumbnail: string;
+  quantity: number;
+};</code></pre>
+
+      <p>
+        Səbətdə məhsulun bütün məlumatı yox, səbət üçün lazım olan məlumatlar
+        saxlanılır.
+      </p>
+
+      <h3>addToCart</h3>
+      <pre><code>addToCart: (state, action: PayloadAction&lt;Product&gt;) =&gt; {
+  const product = action.payload;
+  const existingItem = state.items.find((item) =&gt; item.id === product.id);
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    state.items.push({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      thumbnail: product.thumbnail,
+      quantity: 1,
+    });
+  }
+
+  saveCart(state.items);
+}</code></pre>
+
+      <p>
+        Əgər məhsul səbətdə varsa quantity artırılır. Yoxdursa yeni item kimi
+        əlavə olunur. Sonra səbət localStorage-a yazılır.
+      </p>
+
+      <h3>decreaseCartItem</h3>
+      <pre><code>if (cartItem.quantity &gt; 1) {
+  cartItem.quantity -= 1;
+} else {
+  state.items = state.items.filter((item) =&gt; item.id !== id);
+}</code></pre>
+
+      <p>
+        Məhsul sayı 1-dən böyükdürsə azalır. Əgər 1-dirsə, məhsul səbətdən
+        silinir.
+      </p>
+
+      <h2>8. Products Slice</h2>
+      <span class="file">src/store/productsSlice.ts</span>
+      <p>
+        Məhsulların Redux state-i buradadır. Bu slice artıq API çağırışı etmir,
+        yalnız state-i dəyişir.
+      </p>
+
+      <pre><code>type ProductsState = {
+  items: Product[];
+  loading: boolean;
+  error: string;
+};</code></pre>
+
+      <pre><code>reducers: {
+  setProducts: (state, action: PayloadAction&lt;Product[]&gt;) =&gt; {
+    state.items = action.payload;
+    saveProducts(state.items);
+  },
+  setProductsLoading: (state, action: PayloadAction&lt;boolean&gt;) =&gt; {
+    state.loading = action.payload;
+  },
+  setProductsError: (state, action: PayloadAction&lt;string&gt;) =&gt; {
+    state.error = action.payload;
+  },
+  addProductToList: (state, action: PayloadAction&lt;Product&gt;) =&gt; {
+    state.items.unshift(action.payload);
+    saveProducts(state.items);
+  },
+}</code></pre>
+
+      <ul>
+        <li><code>setProducts</code> məhsul siyahısını Redux-a yazır.</li>
+        <li><code>setProductsLoading</code> loading göstərmək üçündür.</li>
+        <li><code>setProductsError</code> xəta mesajını saxlayır.</li>
+        <li><code>addProductToList</code> yeni məhsulu əvvələ əlavə edir.</li>
+      </ul>
+
+      <h2>9. Product Storage Helper</h2>
+      <span class="file">src/utils/productStorage.ts</span>
+      <p>
+        Məhsullarla bağlı localStorage kodları buradadır. Bu fayl olmasa,
+        <code>Products</code> və <code>ProductDetail</code> içində eyni JSON
+        parse/stringify kodları təkrar yazılardı.
+      </p>
+
+      <pre><code>const readStorage = &lt;T,&gt;(key: string, fallback: T): T =&gt; {
+  const value = localStorage.getItem(key);
+
+  if (!value) return fallback;
+
+  try {
+    return JSON.parse(value);
+  } catch {
+    return fallback;
+  }
+};</code></pre>
+
+      <p>
+        Bu funksiya localStorage-dan təhlükəsiz oxuyur. Əgər data pozulubsa,
+        fallback qaytarır və app crash olmur.
+      </p>
+
+      <pre><code>export const mergeProducts = (apiProducts: Product[]) =&gt; {
+  const customProducts = getCustomProducts();
+  const updatedProducts = getUpdatedProducts();
+  const deletedProductIds = getDeletedProductIds();
+
+  const activeApiProducts = apiProducts
+    .filter((product) =&gt; !deletedProductIds.includes(product.id))
+    .map((product) =&gt;
+      updatedProducts[product.id]
+        ? { ...product, ...updatedProducts[product.id] }
+        : product,
+    );
+
+  return [...customProducts, ...activeApiProducts];
+};</code></pre>
+
+      <p>
+        Bu funksiya API məhsulları ilə localStorage dəyişikliklərini birləşdirir:
+        yeni əlavə edilənlər, redaktə olunanlar və silinənlər nəzərə alınır.
+      </p>
+
+      <h2 class="page-break">10. Products Səhifəsi</h2>
+      <span class="file">src/pages/Products/Products.tsx</span>
+      <p>
+        Məhsul listi, yeni məhsul yaratma modalı, loading və error vəziyyəti bu
+        səhifədədir.
+      </p>
+
+      <h3>Məhsulları gətirmək</h3>
+      <pre><code>useEffect(() =&gt; {
+  const loadProducts = async () =&gt; {
+    dispatch(setProductsLoading(true));
+    dispatch(setProductsError(""));
+
+    try {
+      const response = await ProductService.getAllProducts();
+      const apiProducts: Product[] = response.data.products || [];
+      const allProducts = mergeProducts(apiProducts);
+
+      dispatch(setProducts(allProducts));
+    } catch {
+      dispatch(setProductsError("Xəta baş verdi..."));
+    } finally {
+      dispatch(setProductsLoading(false));
+    }
+  };
+
+  loadProducts();
+}, [dispatch]);</code></pre>
+
+      <p>
+        Səhifə açılan kimi API-dən məhsullar gəlir, localStorage dəyişiklikləri
+        ilə birləşdirilir və Redux-a yazılır.
+      </p>
+
+      <h3>Yeni məhsul yaratmaq</h3>
+      <pre><code>const newProduct: Product = {
+  ...response.data,
+  id: Date.now(),
+  title: form.title,
+  price: form.price,
+  description: form.description,
+  category: form.category,
+  thumbnail: "https://dummyjson.com/image/400x300/cccccc/000000?text=New+Product",
+  brand: "Xüsusi",
+  rating: 5,
+  stock: 10,
+  discountPercentage: 0,
+  images: [],
+};</code></pre>
+
+      <p>
+        DummyJSON real yeni product id qaytarmadığı üçün custom product üçün
+        <code>Date.now()</code> ilə lokal id yaradılıb.
+      </p>
+
+      <pre><code>saveCustomProducts(newCustomProducts);
+dispatch(addProductToList(newProduct));</code></pre>
+
+      <p>
+        Məhsul həm localStorage-a yazılır, həm də Redux listinə əlavə olunur.
+      </p>
+
+      <h3>Məhsulları göstərmək</h3>
+      <pre><code>{products.map((product) =&gt; (
+  &lt;ProductCard key={product.id} product={product} /&gt;
+))}</code></pre>
+
+      <p>
+        Pagination silinib. Bütün məhsullar birbaşa grid-də göstərilir.
+      </p>
+
+      <h2>11. Product Card</h2>
+      <span class="file">src/components/ProductCard.tsx</span>
+      <p>
+        Məhsul listində görünən hər card bu komponentdir. Məhsul şəkli, adı,
+        description, rating, qiymət, <code>Bax</code> və
+        <code>Səbətə əlavə et</code> düyməsi burada yerləşir.
+      </p>
+
+      <pre><code>type ProductCardProps = {
+  product: Product;
+};</code></pre>
+
+      <p>
+        Komponent parent-dən bir məhsul alır və həmin məhsulu card kimi göstərir.
+      </p>
+
+      <pre><code>const cartQuantity = useAppSelector(
+  (state) =&gt;
+    state.cart.items.find((item) =&gt; item.id === product.id)?.quantity || 0,
+);</code></pre>
+
+      <p>
+        Bu məhsul səbətdə neçə dənədir, Redux-dan oxunur.
+      </p>
+
+      <pre><code>const handleAddToCart = () =&gt; {
+  dispatch(addToCart(product));
+};</code></pre>
+
+      <p>
+        <code>Səbətə əlavə et</code> düyməsinə klik olanda məhsul səbətə
+        göndərilir.
+      </p>
+
+      <h3>Card-ların eyni görünməsi</h3>
+      <pre><code>&lt;h3 className="line-clamp-3 min-h-[66px] ..."&gt;
+  {product.title}
+&lt;/h3&gt;
+
+&lt;p className="line-clamp-3 min-h-[72px] ..."&gt;
+  {product.description}
+&lt;/p&gt;</code></pre>
+
+      <p>
+        Uzun title və description card-ları dağıtmasın deyə maksimum 3 sətrə
+        salınıb və minimum hündürlük verilib.
+      </p>
+
+      <h2>12. Product Detail Səhifəsi</h2>
+      <span class="file">src/pages/ProductDetail/ProductDetail.tsx</span>
+      <p>
+        Bir məhsulun detalına baxmaq, redaktə etmək, silmək, səbətə əlavə etmək
+        və səbətdən silmək bu səhifədədir.
+      </p>
+
+      <h3>Route parametri</h3>
+      <pre><code>const { id } = useParams();</code></pre>
+
+      <p>
+        URL-dəki product id buradan alınır. Məsələn:
+        <code>/product/5</code> gələndə <code>id = "5"</code> olur.
+      </p>
+
+      <h3>Form state</h3>
+      <pre><code>const [form, setForm] = useState&lt;ProductForm&gt;({
+  title: "",
+  price: 0,
+  description: "",
+  category: "",
+});</code></pre>
+
+      <p>
+        Redaktə formunun bütün məlumatları bir state-də saxlanır. Ayrı-ayrı
+        <code>title</code>, <code>price</code>, <code>description</code> state
+        saxlamağa ehtiyac yoxdur.
+      </p>
+
+      <h3>Məhsulu doldurmaq</h3>
+      <pre><code>const fillProductForm = useCallback((productData: Product) =&gt; {
+  setProduct(productData);
+  setForm({
+    title: productData.title,
+    price: productData.price,
+    description: productData.description,
+    category: productData.category,
+  });
+}, []);</code></pre>
+
+      <p>
+        Məhsul localStorage-dan və ya API-dən gələndə bu funksiya həm məhsul
+        state-ni, həm də edit formunu doldurur.
+      </p>
+
+      <h3>Məhsul silmək</h3>
+      <pre><code>const customProducts = getCustomProducts();
+const isCustomProduct = customProducts.some((item) =&gt; item.id === productId);
+
+if (isCustomProduct) {
+  saveCustomProducts(newCustomProducts);
+} else {
+  saveDeletedProductIds([...deletedProductIds, productId]);
+  await ProductService.deleteProduct(productId);
+}
+
+removeProductFromStorage(productId);
+navigate("/products");</code></pre>
+
+      <p>
+        Əgər məhsul custom məhsuldursa, <code>customProducts</code> içindən
+        silinir. API məhsuludursa, id-si <code>deletedProductIds</code> içində
+        saxlanır ki, listdə yenidən görünməsin.
+      </p>
+
+      <h3>Məhsul redaktə etmək</h3>
+      <pre><code>const updatedProduct: Product = {
+  ...product,
+  ...form,
+};</code></pre>
+
+      <p>
+        Köhnə məhsul məlumatları ilə formdakı yeni məlumatlar birləşdirilir.
+      </p>
+
+      <pre><code>saveUpdatedProducts(updatedProducts);
+updateProductInStorage(updatedProduct);</code></pre>
+
+      <p>
+        API məhsuludursa dəyişiklik <code>updatedProducts</code> içində
+        saxlanır. Son məhsul listi də yenilənir.
+      </p>
+
+      <h3>Səbət düymələri detail səhifəsində</h3>
+      <pre><code>&lt;div className="mt-4 grid gap-3 sm:grid-cols-2"&gt;
+  &lt;Button onClick={handleAddToCart}&gt;
+    Sebete elave et
+  &lt;/Button&gt;
+
+  &lt;Button
+    danger
+    disabled={!productCartQuantity}
+    onClick={handleRemoveFromCart}
+  &gt;
+    Sebetden sil
+  &lt;/Button&gt;
+&lt;/div&gt;</code></pre>
+
+      <p>
+        Bu düymələr qiymət və kateqoriya card-larının altında ayrıca səliqəli
+        action bloku kimi yerləşir.
+      </p>
+
+      <h2 class="page-break">13. AppModal Komponenti</h2>
+      <span class="file">src/components/AppModal.tsx</span>
+      <p>
+        Yeni məhsul yaratmaq üçün istifadə olunan ümumi modal komponentidir.
+        Title, subtitle, icon, ok/cancel mətnləri prop kimi gəlir.
+      </p>
+
+      <pre><code>type AppModalProps = {
+  open: boolean;
+  title: string;
+  subtitle?: string;
+  okText?: string;
+  cancelText?: string;
+  icon?: ReactNode;
+  children: ReactNode;
+  onOk: () =&gt; void;
+  onCancel: () =&gt; void;
+};</code></pre>
+
+      <p>
+        Bu komponent sayəsində modal dizaynı bir yerdə saxlanır və
+        <code>Products.tsx</code> daha təmiz qalır.
+      </p>
+
+      <h2>14. API Servisləri</h2>
+      <span class="file">src/services/axiosInstance.ts</span>
+      <p>
+        Axios-un əsas konfiqurasiyası buradadır. Base URL DummyJSON-dur.
+      </p>
+
+      <pre><code>const axiosInstance = axios.create({
+  baseURL: "https://dummyjson.com",
+  headers: {
+    "Content-Type": "application/json;charset=utf-8",
+  },
+});</code></pre>
+
+      <p>
+        Request interceptor token varsa Authorization header əlavə edir.
+      </p>
+
+      <pre><code>axiosInstance.interceptors.request.use((config) =&gt; {
+  const token = localStorage.getItem("accessToken");
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});</code></pre>
+
+      <span class="file">src/services/ProductService.ts</span>
+      <p>
+        Məhsul API-lərinə aid bütün funksiyalar buradadır.
+      </p>
+
+      <pre><code>const ProductService = {
+  getAllProducts: () =&gt; axiosInstance.get("/products"),
+  getProductById: (id: string | number) =&gt; axiosInstance.get(`/products/${id}`),
+  addProduct: (data: ProductForm) =&gt; axiosInstance.post("/products/add", data),
+  updateProduct: (id: string | number, data: ProductForm) =&gt;
+    axiosInstance.put(`/products/${id}`, data),
+  deleteProduct: (id: string | number) =&gt;
+    axiosInstance.delete(`/products/${id}`),
+};</code></pre>
+
+      <p>
+        Səhifələr birbaşa axios yazmır, bu service funksiyalarını çağırır. Bu,
+        kodu daha təmiz edir.
+      </p>
+
+      <h2>15. TypeScript Types</h2>
+      <span class="file">src/types/product.type.ts</span>
+      <p>
+        Məhsul obyektinin forması burada müəyyən olunub.
+      </p>
+
+      <pre><code>export type Product = {
+  id: number;
+  title: string;
+  description: string;
+  price: number;
+  thumbnail: string;
+  category: string;
+  brand: string;
+  images: string[];
+  rating: number;
+  stock: number;
+  discountPercentage: number;
+};</code></pre>
+
+      <p>
+        TypeScript type-ları səhv property yazmağın qarşısını alır və kodu daha
+        təhlükəsiz edir.
+      </p>
+
+      <h2>16. CSS və UI</h2>
+      <span class="file">src/index.css</span>
+      <p>
+        Global dizayn, body background, scrollbar, Ant Design modal/button
+        override-ları və sidebar menu stilləri burada yazılıb.
+      </p>
+
+      <pre><code>body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(...),
+    linear-gradient(...);
+}</code></pre>
+
+      <p>
+        Komponentlərin çoxu Tailwind class-ları ilə stillənib, amma Ant Design
+        üçün bəzi global düzəlişlər <code>index.css</code> içindədir.
+      </p>
+
+      <h2>17. Əsas Data Axınları</h2>
+
+      <h3>Məhsulların gəlməsi</h3>
+      <div class="flow">
+        Products səhifəsi açılır -> <code>useEffect</code> işləyir ->
+        <code>ProductService.getAllProducts()</code> çağırılır ->
+        <code>mergeProducts</code> localStorage dəyişikliklərini tətbiq edir ->
+        <code>dispatch(setProducts(allProducts))</code> Redux state-i yeniləyir
+        -> UI məhsulları göstərir.
+      </div>
+
+      <h3>Səbətə əlavə etmə</h3>
+      <div class="flow">
+        Button klik -> <code>dispatch(addToCart(product))</code> ->
+        <code>cartSlice</code> məhsulu əlavə edir və ya sayını artırır ->
+        <code>saveCart</code> localStorage-a yazır -> Layout cart count və
+        drawer yenilənir.
+      </div>
+
+      <h3>Məhsul yaratma</h3>
+      <div class="flow">
+        Modal açılır -> form doldurulur -> <code>handleCreate</code> işləyir ->
+        API-yə POST gedir -> custom product yaradılır ->
+        <code>saveCustomProducts</code> localStorage-a yazır ->
+        <code>dispatch(addProductToList)</code> Redux listini yeniləyir.
+      </div>
+
+      <h3>Məhsul redaktə etmə</h3>
+      <div class="flow">
+        Detail səhifəsində redaktə et -> form dəyişir -> yadda saxla ->
+        API update və ya customProducts update -> <code>updateProductInStorage</code>
+        məhsul listini yeniləyir.
+      </div>
+
+      <h2>18. Müəllim Soruşsa Qısa Cavablar</h2>
+      <div class="box">
+        <strong>Redux niyə istifadə olunub?</strong>
+        Səbət və məhsullar bir neçə komponentdə lazımdır. Ona görə məlumatı tək
+        mərkəzi state-də saxlamaq üçün Redux istifadə olunub.
+      </div>
+
+      <div class="box">
+        <strong>localStorage niyə var?</strong>
+        Refresh edəndə səbət, custom məhsullar, silinmiş və redaktə olunmuş
+        məhsullar itməsin deyə istifadə olunur.
+      </div>
+
+      <div class="box">
+        <strong>ProductService nə üçündür?</strong>
+        API sorğularını bir yerdə saxlamaq üçündür. Səhifələr axios kodu ilə
+        qarışmır.
+      </div>
+
+      <div class="box">
+        <strong>productStorage nə üçündür?</strong>
+        Məhsul localStorage əməliyyatlarını bir fayla yığmaq üçündür. Kod
+        təkrarını azaldır.
+      </div>
+
+      <div class="box">
+        <strong>Layout nə üçündür?</strong>
+        Sidebar, header, content və səbət drawer bütün private səhifələrdə
+        görünsün deyə ümumi layout komponenti yaradılıb.
+      </div>
+
+      <h2>19. Yoxlama</h2>
+      <p>
+        Kod dəyişikliklərindən sonra layihə bu komandalarla yoxlanılıb:
+      </p>
+
+      <pre><code>npm run lint
+npm run build</code></pre>
+
+      <p>
+        Hər iki komanda uğurla işləyib.
+      </p>
+    </main>
+  </body>
+</html>

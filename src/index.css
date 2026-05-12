@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.2), transparent 28%),
+    radial-gradient(circle at top right, rgba(168, 85, 247, 0.18), transparent 24%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4ff 48%, #f7f7fb 100%);
+  color: #0f172a;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #93c5fd, #a78bfa);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2ff;
+}
+
+.ant-layout {
+  background: transparent !important;
+}
+
+.premium-sidebar.ant-layout-sider {
+  background: linear-gradient(180deg, #eff6ff 0%, #f5f3ff 55%, #e0e7ff 100%) !important;
+}
+
+.premium-side-menu.ant-menu,
+.premium-side-menu.ant-menu .ant-menu-sub {
+  background: transparent !important;
+}
+
+.premium-side-menu.ant-menu .ant-menu-item {
+  border-radius: 18px;
+  margin-inline: 0;
+  margin-block: 10px;
+  width: 100%;
+  height: 50px;
+  line-height: 50px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #1e3a8a;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+}
+
+.premium-side-menu.ant-menu .ant-menu-item:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.premium-side-menu.ant-menu .ant-menu-item .ant-menu-title-content,
+.premium-side-menu.ant-menu .ant-menu-item .anticon {
+  color: #1d4ed8;
+}
+
+.premium-side-menu.ant-menu .ant-menu-item-selected,
+.premium-side-menu.ant-menu .ant-menu-item-selected:hover {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.94), rgba(168, 85, 247, 0.88)) !important;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.24);
+}
+
+.premium-side-menu.ant-menu .ant-menu-item-selected .ant-menu-title-content,
+.premium-side-menu.ant-menu .ant-menu-item-selected .anticon,
+.premium-side-menu.ant-menu .ant-menu-item-selected svg,
+.premium-side-menu.ant-menu .ant-menu-item-selected span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.ant-btn-primary {
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+}
+
+.ant-card {
+  backdrop-filter: blur(12px);
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-input-number-input-wrap,
+.ant-input-textarea textarea {
+  box-shadow: none !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused,
+.ant-input-number-focused,
+.ant-input-textarea textarea:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14) !important;
+}
+
+.app-modal .ant-modal-content {
+  border-radius: 28px !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14) !important;
+  overflow: hidden;
+}
+
+.app-modal .ant-modal-header {
+  background: linear-gradient(180deg, rgba(248, 250, 255, 0.96), rgba(255, 255, 255, 0.96)) !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+  margin-bottom: 0 !important;
+  padding: 22px 24px 16px !important;
+}
+
+.app-modal .ant-modal-body {
+  padding: 22px 24px 8px !important;
+}
+
+.app-modal .ant-modal-footer {
+  padding: 12px 24px 22px !important;
+}
+
+.app-modal .ant-btn-primary {
+  background: linear-gradient(90deg, #0ea5e9, #7c3aed) !important;
+  border: none !important;
+}
+
+.app-modal .ant-btn,
+.app-modal .ant-input,
+.app-modal .ant-input-number,
+.app-modal .ant-input-textarea textarea {
+  border-radius: 16px !important;
+}
+
+.app-modal {
+  max-width: calc(100vw - 24px);
+}
+
+.app-modal .ant-modal-body {
+  max-height: min(68vh, 560px);
+  overflow-y: auto;
+}
+
+@media (max-width: 640px) {
+  .app-modal {
+    top: 8px !important;
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    margin: 0 auto !important;
+  }
+
+  .app-modal .ant-modal-content {
+    border-radius: 20px !important;
+  }
+
+  .app-modal .ant-modal-header {
+    padding: 18px 18px 14px !important;
+  }
+
+  .app-modal .ant-modal-body {
+    padding: 18px 18px 8px !important;
+    max-height: calc(100dvh - 190px);
+  }
+
+  .app-modal .ant-modal-footer {
+    padding: 12px 18px 18px !important;
+  }
+}
